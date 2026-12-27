@@ -93,3 +93,5 @@ footer{padding:28px var(--borde);color:#bbb}footer a{color:#fff;text-decoration:
 @media(max-width:700px){#fondos{bottom:36%}#fondos::after{background:linear-gradient(transparent 60%,var(--fondo))}#portada .texto{padding-bottom:28px}}
 #cambiar{flex:none;width:44px;height:44px;padding:0;border-radius:4px;overflow:hidden}
 @media(max-width:520px){header{gap:10px}header nav a:first-child{display:none}}
+#portada #fondos{top:64px}
+#fondos .arte img{object-position:var(--encuadre)}

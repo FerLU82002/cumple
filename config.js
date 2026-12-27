@@ -40,7 +40,7 @@ const CONFIG = {
   // Los otros perfiles. Sus fotos van en fotos/amigos/, fotos/familia/ y fotos/colados/ como 1.jpg, 2.jpg...
   // Si faltan fotos del grupo, se completa con las de la carpeta fotos/.
   perfiles: [
-    { nombre: "Amigos", carpeta: "amigos", dibujo: "globo",
+    { nombre: "Amigos", carpeta: "amigos", dibujo: "globo", encuadre: "50% 0%",
       etiqueta: "Especial de amigos", bajada: "El elenco que se elige. Risas, planes improvisados y mucho cariño para la protagonista.",
       mensaje: ["Los amigos son la familia que se elige, y qué suerte haberte elegido.", "Gracias por las risas, por escuchar y por estar siempre. Que este año nos encuentre juntos muchas veces más.", "¡Feliz cumpleaños!"],
       firma: "Tus amigos",
@@ -60,6 +60,7 @@ const CONFIG = {
         ]}
       ]},
     { nombre: "Familia", carpeta: "familia", dibujo: "corazon",
+      portada: 2, encuadre: "50% 85%", // foto que abre la portada y qué parte se ve
       etiqueta: "Especial en familia", bajada: "Los que están desde el primer capítulo, orgullosos de verte brillar.",
       mensaje: ["Estamos desde el primer capítulo y cada año nos das más motivos para estar orgullosos.", "Que nunca te falten amor, salud y un lugar en casa al que volver.", "¡Feliz cumpleaños! Te queremos muchísimo."],
       firma: "Tu familia",
@@ -85,9 +86,9 @@ const CONFIG = {
       filas: [
         { titulo: "De los que entraron sin permiso", tarjetas: [
           ["Vinimos por la torta", "Pero también te queremos saludar.", "torta"],
-          ["Yo conozco a alguien", "Que conoce a alguien que te desea lo mejor.", "globo"],
-          ["Bailamos igual", "La pista no pide invitación.", "disco"],
-          ["El regalo está en camino", "Llega entre tres y cinco cumpleaños hábiles.", "regalo"]
+          ["Trajimos a los chicos", "No había con quién dejarlos. Se portan bien, casi siempre.", "globo"],
+          ["De incógnito", "Con esta cara nadie sospecha que no estoy en la lista.", "disco"],
+          ["El invitado de piedra", "No habla ni baila, pero no se pierde una fiesta.", "regalo"]
         ]}
       ]}
   ]

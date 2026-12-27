@@ -125,9 +125,10 @@ function abrir(i) {
 
   const cant = fotos.length ? Math.min(fotos.length, tarjetas.length, 6) : 3;
   $("fondos").innerHTML = Array.from({ length: cant }, (_, i) => arte(tarjetas[i][2], i)).join("");
+  $("fondos").style.setProperty("--encuadre", perfil.encuadre ?? "50% 28%");
   const capas = $("fondos").children;
   clearInterval(rotacion);
-  let c = 0; capas[0].classList.add("on");
+  let c = Math.min(perfil.portada ?? 1, cant) - 1; capas[c].classList.add("on");
   if (cant > 1 && !calma) rotacion = setInterval(() => { capas[c].classList.remove("on"); c = (c + 1) % cant; capas[c].classList.add("on"); }, 6000);
 
   $("velas").innerHTML = "<button aria-label='Apagar vela'></button>".repeat(5);
