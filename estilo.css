@@ -15,7 +15,6 @@ button{border:0;background:none}
 #lista button{width:clamp(120px,17vw,170px);color:#bbb;padding:0}
 #lista .cara{aspect-ratio:1;border-radius:6px;overflow:hidden;margin-bottom:10px;border:3px solid transparent;transition:.2s}
 #lista button:hover{color:#fff}#lista button:hover .cara{border-color:#fff;transform:scale(1.05)}
-#aviso{min-height:1.5em;color:#ddd}
 #intro{position:fixed;inset:0;z-index:9;background:#000;display:grid;place-items:center}
 #intro .marca{font-size:clamp(64px,17vw,260px);animation:entrar 2.2s cubic-bezier(.5,0,.7,.4) both}
 @keyframes entrar{0%{transform:scale(.7);opacity:0}25%,60%{transform:scale(1);opacity:1}100%{transform:scale(7);opacity:0}}
@@ -92,3 +91,5 @@ footer{padding:28px var(--borde);color:#bbb}footer a{color:#fff;text-decoration:
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}#fondos .on img,#velas button::after{animation:none}}
 /* En celular la foto va arriba y el texto debajo, para no tapar la cara */
 @media(max-width:700px){#fondos{bottom:36%}#fondos::after{background:linear-gradient(transparent 60%,var(--fondo))}#portada .texto{padding-bottom:28px}}
+#cambiar{flex:none;width:44px;height:44px;padding:0;border-radius:4px;overflow:hidden}
+@media(max-width:520px){header{gap:10px}header nav a:first-child{display:none}}

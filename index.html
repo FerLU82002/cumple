@@ -13,7 +13,6 @@
   <p class="marca"></p>
   <h1>¿Quién está mirando?</h1>
   <div id="lista"></div>
-  <p id="aviso" role="status"></p>
 </section>
 <div id="intro" hidden><p class="marca"></p></div>
 
@@ -22,21 +21,22 @@
     <a class="marca" href="#portada"></a>
     <nav><a href="#catalogo">Deseos</a><a href="#final">La torta</a></nav>
     <button id="musica" aria-pressed="false">Música</button>
+    <button id="cambiar" aria-label="Cambiar de perfil"></button>
   </header>
   <main>
     <section id="portada">
       <div id="fondos"></div>
       <div class="texto">
-        <p class="serie">Estreno de hoy</p>
+        <p class="serie" id="etiqueta"></p>
         <h2>Feliz cumple, <span class="nombre"></span></h2>
-        <p>Una producción hecha con amor. Una protagonista única. Temporada nueva, disponible desde hoy.</p>
+        <p id="bajada"></p>
         <div class="botones"><button id="play" class="blanco">▶&#xFE0E; Reproducir</button><a class="gris" href="#final">Ir a la torta</a></div>
       </div>
     </section>
     <div id="catalogo"></div>
     <section id="final">
       <div>
-        <h2 id="titulo-final">Capítulo final: soplá las velas</h2>
+        <h2 id="titulo-final"></h2>
         <p id="ayuda">Pedí un deseo y tocá cada vela para apagarla.</p>
         <div id="carta" hidden></div>
       </div>

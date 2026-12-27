@@ -2,7 +2,12 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const calma = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const { nombre, filas } = CONFIG;
+const { nombre } = CONFIG;
+const PERFILES = [{
+  nombre, carpeta: "", dibujo: "estrella", filas: CONFIG.filas, mensaje: CONFIG.mensaje, firma: CONFIG.firma,
+  etiqueta: "Estreno de hoy", bajada: "Una producción hecha con amor. Una protagonista única. Temporada nueva, disponible desde hoy."
+}, ...CONFIG.perfiles];
+let perfil = PERFILES[0], tarjetas = [], rotacion;
 
 // Dibujos que ocupan el lugar de las fotos mientras no haya ninguna
 const DIBUJOS = {
@@ -17,21 +22,24 @@ const DIBUJOS = {
 };
 let fotos = [];
 const arte = (dibujo, i) => fotos.length
-  ? `<div class="arte"><img src="${fotos[i % fotos.length]}" alt="Foto de ${esc(nombre)}"></div>`
-  : `<div class="arte" style="--c:${DIBUJOS[dibujo][0]}"><svg viewBox="0 0 100 100" aria-hidden="true">${DIBUJOS[dibujo][1]}</svg></div>`;
+  ? `<div class="arte"><img src="${fotos[i % fotos.length]}" alt="Foto de cumpleaños"></div>`
+  : dibujar(dibujo);
 
 const probar = src => new Promise(r => { const m = new Image(); m.onload = () => r(src); m.onerror = () => r(null); m.src = src; });
-async function buscarFotos() {
+async function buscarFotos(carpeta) {
   const hay = [];
   for (let n = 1; n <= 30; n++) {
-    const f = await probar(`fotos/${n}.jpg`);
+    const f = await probar(`fotos/${carpeta ? carpeta + "/" : ""}${n}.jpg`);
     if (!f) break;
     hay.push(f);
   }
   return hay;
 }
 
-const tarjetas = filas.flatMap(f => f.tarjetas);
+// Primero las fotos del grupo; las de la protagonista completan lo que falte
+const fotosDe = (p, i) => i ? [...p.fotos, ...PERFILES[0].fotos.slice(i * 5), ...PERFILES[0].fotos.slice(0, i * 5)] : p.fotos;
+const dibujar = d => `<div class="arte" style="--c:${DIBUJOS[d][0]}"><svg viewBox="0 0 100 100" aria-hidden="true">${DIBUJOS[d][1]}</svg></div>`;
+const cara = p => p.fotos.length ? `<div class="arte"><img src="${p.fotos[0]}" alt=""></div>` : dibujar(p.dibujo);
 
 /* ---------- Sonido: "Cumpleaños feliz" sintetizado ---------- */
 let audio, reloj;
@@ -95,28 +103,39 @@ function armar() {
   $("ig").textContent = "@" + CONFIG.instagram;
   $("ig").href = "https://www.instagram.com/" + encodeURIComponent(CONFIG.instagram);
 
-  $("lista").innerHTML = [[nombre, "estrella"], ["Amigos", "globo"], ["Familia", "corazon"], ["Colados", "torta"]]
-    .map(([n, d], i) => `<button data-i="${i}"><div class="cara">${i ? `<div class="arte" style="--c:${DIBUJOS[d][0]}"><svg viewBox="0 0 100 100" aria-hidden="true">${DIBUJOS[d][1]}</svg></div>` : arte(d, 0)}</div>${esc(n)}</button>`).join("");
+  $("lista").innerHTML = PERFILES.map((p, i) => `<button data-i="${i}"><div class="cara">${cara(p)}</div>${esc(p.nombre)}</button>`).join("");
+}
+
+function abrir(i) {
+  perfil = PERFILES[i];
+  fotos = fotosDe(perfil, i);
+  tarjetas = perfil.filas.flatMap(f => f.tarjetas);
+  $("etiqueta").textContent = perfil.etiqueta;
+  $("bajada").textContent = perfil.bajada;
+  $("cambiar").innerHTML = cara(perfil);
+  $("titulo-final").textContent = "Capítulo final: soplá las velas";
+  $("ayuda").hidden = false; $("carta").hidden = true;
 
   let k = 0;
-  $("catalogo").innerHTML = filas.map(f => `<section class="fila ${f.top ? "top" : ""}"><h3>${esc(f.titulo)}</h3>
+  $("catalogo").innerHTML = perfil.filas.map(f => `<section class="fila ${f.top ? "top" : ""}"><h3>${esc(f.titulo)}</h3>
     <button class="flecha i" aria-label="Ver anteriores">‹</button><div class="tira">${f.tarjetas.map(([t, , d], n) => {
       const i = k++, dentro = `${arte(d, i)}<b>${esc(t)}</b>`;
       return `<button class="tarjeta" data-i="${i}">${f.top ? `<span class="num" aria-hidden="true">${n + 1}</span><div class="caja">${dentro}</div>` : dentro}</button>`;
     }).join("")}</div><button class="flecha d" aria-label="Ver más">›</button></section>`).join("");
 
-  const cant = fotos.length ? Math.min(fotos.length, 6) : 3;
+  const cant = fotos.length ? Math.min(fotos.length, tarjetas.length, 6) : 3;
   $("fondos").innerHTML = Array.from({ length: cant }, (_, i) => arte(tarjetas[i][2], i)).join("");
   const capas = $("fondos").children;
+  clearInterval(rotacion);
   let c = 0; capas[0].classList.add("on");
-  if (cant > 1 && !calma) setInterval(() => { capas[c].classList.remove("on"); c = (c + 1) % cant; capas[c].classList.add("on"); }, 6000);
+  if (cant > 1 && !calma) rotacion = setInterval(() => { capas[c].classList.remove("on"); c = (c + 1) % cant; capas[c].classList.add("on"); }, 6000);
 
   $("velas").innerHTML = "<button aria-label='Apagar vela'></button>".repeat(5);
 }
 
 $("lista").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.i !== "0") { $("aviso").textContent = `Hoy el control remoto lo tiene ${nombre}.`; return; }
+  abrir(+b.dataset.i);
   try { activar(); const t = audio.currentTime; nota(65, t + .3, 1.2, .4); nota(98, t + .6, 1.6, .4); } catch {}
   $("perfiles").hidden = true; $("intro").hidden = false;
   setTimeout(() => { $("intro").hidden = true; $("sitio").hidden = false; scrollTo(0, 0); confeti(); }, calma ? 0 : 2200);
@@ -126,6 +145,7 @@ $("catalogo").onclick = e => {
   if (f) { const s = f.parentElement.querySelector(".tira"); s.scrollBy({ left: s.clientWidth * .8 * (f.classList.contains("d") ? 1 : -1), behavior: calma ? "auto" : "smooth" }); }
   if (t) ver(+t.dataset.i);
 };
+$("cambiar").onclick = () => { musica(false); $("sitio").hidden = true; $("perfiles").hidden = false; scrollTo(0, 0); };
 $("play").onclick = () => ver(0);
 $("musica").onclick = e => musica(e.currentTarget.getAttribute("aria-pressed") !== "true");
 $("velas").onclick = e => {
@@ -134,9 +154,9 @@ $("velas").onclick = e => {
   if ($("velas").querySelector("button:not(.off)")) return;
   $("titulo-final").textContent = `¡Feliz cumpleaños, ${nombre}!`;
   $("ayuda").hidden = true;
-  $("carta").innerHTML = [...CONFIG.mensaje, CONFIG.firma].map(p => `<p>${esc(p)}</p>`).join("");
+  $("carta").innerHTML = [...perfil.mensaje, perfil.firma].map(p => `<p>${esc(p)}</p>`).join("");
   $("carta").hidden = false;
   confeti(); musica(true);
 };
-buscarFotos().then(f => { fotos = f; armar(); });
+Promise.all(PERFILES.map(async p => { p.fotos = await buscarFotos(p.carpeta); })).then(armar);
 }
