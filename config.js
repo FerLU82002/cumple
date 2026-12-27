@@ -49,8 +49,8 @@ const CONFIG = {
           ["Elenco estable", "Pasan las temporadas y acá seguimos.", "estrella"],
           ["Risas aseguradas", "Que nunca nos falte un motivo para reírnos juntos.", "sol"],
           ["Plan improvisado", "Los mejores empiezan con un \"¿qué hacés hoy?\".", "luna"],
-          ["Siempre cerca", "Para los días buenos y, sobre todo, para los otros.", "corazon"],
           ["Brindis grupal", "Por vos, por lo vivido y por lo que viene.", "disco"],
+          ["Siempre cerca", "Para los días buenos y, sobre todo, para los otros.", "corazon"],
           ["Fiesta pendiente", "Este cumpleaños se festeja más de una vez.", "globo"]
         ]},
         { titulo: "Top 3 promesas de amigos", top: true, tarjetas: [
@@ -67,9 +67,9 @@ const CONFIG = {
         { titulo: "De tu familia, para vos", tarjetas: [
           ["Desde el capítulo uno", "Te vimos crecer y seguimos siendo tus mayores fans.", "estrella"],
           ["Orgullo de la casa", "Por lo que lográs y, más todavía, por cómo sos.", "sol"],
-          ["Siempre tu casa", "Vayas donde vayas, acá tenés tu lugar.", "luna"],
-          ["Abrazo familiar", "De esos largos, que arreglan cualquier día.", "corazon"],
           ["La mesa completa", "Que nos junte siempre un motivo para festejar.", "torta"],
+          ["Abrazo familiar", "De esos largos, que arreglan cualquier día.", "corazon"],
+          ["Siempre tu casa", "Vayas donde vayas, acá tenés tu lugar.", "luna"],
           ["El mejor regalo", "Tenerte en esta familia.", "regalo"]
         ]},
         { titulo: "Top 3 deseos de la familia", top: true, tarjetas: [
