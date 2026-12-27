@@ -33,7 +33,7 @@ header nav a{padding:10px 0;white-space:nowrap}
 #fondos .arte{opacity:0;transition:opacity 1.4s}
 #fondos .arte.on{opacity:1}
 #fondos .on img{animation:zoom 9s linear both}
-@keyframes zoom{to{transform:scale(1.08)}}
+@keyframes zoom{to{transform:scale(1.03)}}
 #fondos .arte svg{inset:12% 4% auto auto;width:min(60vw,60vh);height:min(60vw,60vh)}
 #fondos::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--fondo)),linear-gradient(90deg,#000b,transparent 65%)}
 #portada .texto{position:relative;padding:0 var(--borde) 72px;max-width:760px}
@@ -95,3 +95,7 @@ footer{padding:28px var(--borde);color:#bbb}footer a{color:#fff;text-decoration:
 @media(max-width:520px){header{gap:10px}header nav a:first-child{display:none}}
 #portada #fondos{top:64px}
 #fondos .arte img{object-position:var(--encuadre)}
+/* Las fotos miden unos 1150 px: se muestran cerca de su tamaño real para que no se vean borrosas */
+@media(min-width:701px){#fondos .arte{left:34%;width:66%}#fondos::after{background:linear-gradient(transparent 70%,var(--fondo)),linear-gradient(90deg,var(--fondo) 34%,transparent 62%)}}
+#escena .arte{display:grid;place-items:center}
+#escena .arte img{width:min(100%,1156px);height:min(100%,867px)}

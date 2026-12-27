@@ -4,7 +4,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const calma = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const { nombre } = CONFIG;
 const PERFILES = [{
-  nombre, carpeta: "", dibujo: "estrella", filas: CONFIG.filas, mensaje: CONFIG.mensaje, firma: CONFIG.firma,
+  nombre, carpeta: "", dibujo: "estrella", filas: CONFIG.filas, portadas: CONFIG.portadas, mensaje: CONFIG.mensaje, firma: CONFIG.firma,
   etiqueta: "Estreno de hoy", bajada: "Una producción hecha con amor. Una protagonista única. Temporada nueva, disponible desde hoy."
 }, ...CONFIG.perfiles];
 let perfil = PERFILES[0], tarjetas = [], rotacion;
@@ -123,12 +123,14 @@ function abrir(i) {
       return `<button class="tarjeta" data-i="${i}">${f.top ? `<span class="num" aria-hidden="true">${n + 1}</span><div class="caja">${dentro}</div>` : dentro}</button>`;
     }).join("")}</div><button class="flecha d" aria-label="Ver más">›</button></section>`).join("");
 
-  const cant = fotos.length ? Math.min(fotos.length, tarjetas.length, 6) : 3;
-  $("fondos").innerHTML = Array.from({ length: cant }, (_, i) => arte(tarjetas[i][2], i)).join("");
+  const elegidas = (perfil.portadas ?? []).map(n => n - 1).filter(n => n < fotos.length);
+  const portadas = elegidas.length ? elegidas : [...Array(fotos.length ? Math.min(fotos.length, 6) : 3).keys()];
+  const cant = portadas.length;
+  $("fondos").innerHTML = portadas.map(i => arte(tarjetas[i % tarjetas.length][2], i)).join("");
   $("fondos").style.setProperty("--encuadre", perfil.encuadre ?? "50% 28%");
   const capas = $("fondos").children;
   clearInterval(rotacion);
-  let c = Math.min(perfil.portada ?? 1, cant) - 1; capas[c].classList.add("on");
+  let c = 0; capas[0].classList.add("on");
   if (cant > 1 && !calma) rotacion = setInterval(() => { capas[c].classList.remove("on"); c = (c + 1) % cant; capas[c].classList.add("on"); }, 6000);
 
   $("velas").innerHTML = "<button aria-label='Apagar vela'></button>".repeat(5);

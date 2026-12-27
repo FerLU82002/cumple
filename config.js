@@ -3,6 +3,8 @@ const CONFIG = {
   nombre: "Looana",
   instagram: "looana_fv",
   // Fotos: guardalas en la carpeta fotos/ como 1.jpg, 2.jpg, 3.jpg... (hasta 30, sin saltear números).
+  // Fotos que rotan en la portada, en orden. Conviene elegir las más nítidas.
+  portadas: [7, 3, 10, 6, 16, 15],
   mensaje: [
     "Hoy se estrena una temporada nueva y la protagonista sos vos.",
     "Que venga con risas de las que duelen, viajes sin planear, gente que te quiera bien y muchos capítulos para volver a ver.",
@@ -60,7 +62,7 @@ const CONFIG = {
         ]}
       ]},
     { nombre: "Familia", carpeta: "familia", dibujo: "corazon",
-      portada: 2, encuadre: "50% 85%", // foto que abre la portada y qué parte se ve
+      portadas: [2, 1, 3], encuadre: "50% 85%",
       etiqueta: "Especial en familia", bajada: "Los que están desde el primer capítulo, orgullosos de verte brillar.",
       mensaje: ["Estamos desde el primer capítulo y cada año nos das más motivos para estar orgullosos.", "Que nunca te falten amor, salud y un lugar en casa al que volver.", "¡Feliz cumpleaños! Te queremos muchísimo."],
       firma: "Tu familia",
