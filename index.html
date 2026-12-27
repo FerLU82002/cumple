@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz cumple, Looana</title>
+<meta name="claude:search" content="Tarjeta de cumpleaños interactiva para Looana con formato de plataforma de streaming: elección de perfil, portada, filas de tarjetas con deseos, historias a pantalla completa y una torta con velas para soplar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<section id="perfiles">
+  <p class="marca"></p>
+  <h1>¿Quién está mirando?</h1>
+  <div id="lista"></div>
+  <p id="aviso" role="status"></p>
+</section>
+<div id="intro" hidden><p class="marca"></p></div>
+
+<div id="sitio" hidden>
+  <header>
+    <a class="marca" href="#portada"></a>
+    <nav><a href="#catalogo">Deseos</a><a href="#final">La torta</a></nav>
+    <button id="musica" aria-pressed="false">Música</button>
+  </header>
+  <main>
+    <section id="portada">
+      <div id="fondos"></div>
+      <div class="texto">
+        <p class="serie">Estreno de hoy</p>
+        <h2>Feliz cumple, <span class="nombre"></span></h2>
+        <p>Una producción hecha con amor. Una protagonista única. Temporada nueva, disponible desde hoy.</p>
+        <div class="botones"><button id="play" class="blanco">▶&#xFE0E; Reproducir</button><a class="gris" href="#final">Ir a la torta</a></div>
+      </div>
+    </section>
+    <div id="catalogo"></div>
+    <section id="final">
+      <div>
+        <h2 id="titulo-final">Capítulo final: soplá las velas</h2>
+        <p id="ayuda">Pedí un deseo y tocá cada vela para apagarla.</p>
+        <div id="carta" hidden></div>
+      </div>
+      <div id="torta"><div id="velas"></div><i></i><i></i><i></i></div>
+    </section>
+  </main>
+  <footer>Hecho para <a id="ig" target="_blank" rel="noopener"></a></footer>
+</div>
+
+<dialog id="visor" aria-label="Historias de cumpleaños">
+  <div id="escena"></div>
+  <div id="barras"></div>
+  <button id="cerrar" aria-label="Cerrar">✕</button>
+  <button id="antes" aria-label="Anterior"></button>
+  <button id="despues" aria-label="Siguiente"></button>
+  <div class="texto" aria-live="polite"><h2 id="v-titulo"></h2><p id="v-deseo"></p></div>
+</dialog>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
